@@ -169,7 +169,37 @@ build_via_github (){
 #
 #    ODB_PACKAGE_PATH="${CI_DIR}/${ODB_COMPILED_NAME}.${ODB_PACKAGE_EXT}"
 #
-#    echo "Extract package"
 #    extract ${ODB_PACKAGE_PATH} ${CI_DIR}
 #
 #}
+
+build_via_wget () {
+
+    ODB_VERSION=$1
+    CI_DIR=$2
+
+    ODB_COMPILED_NAME="orientdb-community-${ODB_VERSION}"
+
+    ODB_PACKAGE_EXT="tar.gz"
+    ODB_COMPRESSED=${ODB_COMPILED_NAME}.${ODB_PACKAGE_EXT}
+
+    OUTPUT_DIR="${2:-$(pwd)}"
+
+    if [ ! -d "$OUTPUT_DIR" ]; then
+        mkdir "$OUTPUT_DIR"
+    fi
+
+	if [[ ${ODB_VERSION} == *-SNAPSHOT* ]]; then
+		ODB_URL="https://oss.sonatype.org/service/local/artifact/maven/content?r=snapshots&g=com.orientechnologies&a=orientdb-community&v=${ODB_VERSION}&e=tar.gz"
+	else
+		ODB_URL="https://oss.sonatype.org/service/local/artifact/maven/content?r=releases&g=com.orientechnologies&a=orientdb-community&v=${ODB_VERSION}&e=tar.gz"
+	fi;
+
+	wget -c ${ODB_URL} -O ${OUTPUT_DIR}/${ODB_COMPRESSED}
+
+    ODB_PACKAGE_PATH="${CI_DIR}/${ODB_COMPILED_NAME}.${ODB_PACKAGE_EXT}"
+
+    echo "Extract package"
+    extract ${ODB_PACKAGE_PATH} ${CI_DIR}
+
+}

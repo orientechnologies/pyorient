@@ -3,7 +3,7 @@ set -e
 
 PARENT_DIR=$(dirname $(cd "$(dirname "$0")"; pwd))
 CI_DIR="$PARENT_DIR/ci/environment"
-DEFAULT_ORIENT_VERSION="2.1.5"
+DEFAULT_ORIENT_VERSION="3.2.30"
 
 # launch simple instance in debug mode with shell hang up
 while [ $# -ne 0 ]; do
@@ -53,6 +53,8 @@ if [ ! -d "$ODB_DIR/bin" ]; then
     cp ${PARENT_DIR}/ci/orientdb-server-config_2.0.xml "${ODB_DIR}/config/orientdb-server-config.xml"
   elif [[ "${ODB_VERSION}" != *"2.0"* ]]; then
     cp ${PARENT_DIR}/ci/orientdb-server-config.xml "${ODB_DIR}/config/orientdb-server-config.xml"
+  elif [[ "${ODB_VERSION}" != *"3.2"* ]]; then
+    cp ${PARENT_DIR}/ci/orientdb-server-config_3.2.xml "${ODB_DIR}/config/orientdb-server-config.xml"
   else
     cp ${PARENT_DIR}/ci/orientdb-server-config_2.0.xml "${ODB_DIR}/config/orientdb-server-config.xml"
   fi
