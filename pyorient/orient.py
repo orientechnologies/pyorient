@@ -17,7 +17,7 @@ from .exceptions import PyOrientBadMethodCallException, \
 from .constants import FIELD_SHORT, \
     QUERY_ASYNC, QUERY_CMD, QUERY_GREMLIN, QUERY_SYNC, QUERY_SCRIPT, \
     SUPPORTED_PROTOCOL, DB_TYPE_DOCUMENT, \
-    STORAGE_TYPE_PLOCAL, SOCK_CONN_TIMEOUT
+    STORAGE_TYPE_PLOCAL, SOCK_CONN_TIMEOUT, ACCEPTED_PROTOCOL
 
 from .serializations import OrientSerialization
 
@@ -72,7 +72,7 @@ class OrientSocket(object):
                 )
 
             self.protocol = struct.unpack('!h', _value)[0]
-            if self.protocol > SUPPORTED_PROTOCOL:
+            if self.protocol > ACCEPTED_PROTOCOL:
                 raise PyOrientWrongProtocolVersionException(
                     "Protocol version " + str(self.protocol) +
                     " is not supported yet by this client.", [])
