@@ -35,7 +35,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install coveralls
       - run: pip install nose 
-      - run: ./ci/start-ci.sh 3.2.24
+      - run: ./ci/start-ci.sh 3.2.29
       - run: nosetests -vv --with-coverage --cover-xml --cover-erase --cover-package=pyorient
 
 
