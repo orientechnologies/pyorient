@@ -142,7 +142,7 @@
         <user resources="connect,server.listDatabases,server.dblist" password="guest" name="guest"/>
     </users>
     <properties>
-        <entry value="finest" name="log.console.level"/>
-        <entry value="finest" name="log.file.level"/>
+        <entry name="network.binary.allowNoToken" value="true"/>
+        <entry name="security.createDefaultUsers" value="true"/>
     </properties>
 </orient-server>
