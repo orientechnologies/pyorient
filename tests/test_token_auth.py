@@ -74,8 +74,8 @@ class TokenAuthTest(unittest.TestCase):
         client = pyorient.OrientDB("localhost", 2424)
         client.set_session_token( True )
         client.db_open( "GratefulDeadConcerts", "admin", "admin" )
-        res1 = client.record_load("#9:1")
-        res2 = client.query( 'select from V where @rid = #9:1' )
+        res1 = client.record_load("#9:2")
+        res2 = client.query( 'select from V where @rid = #9:2' )
 
         self.assertEqual(
             res1.oRecordData['name'],
@@ -96,7 +96,7 @@ class TokenAuthTest(unittest.TestCase):
         #  create a new client
         client = pyorient.OrientDB("localhost", 2424)
         client.set_session_token( actual_token )
-        res3 = client.query( 'select from V where @rid = #9:1' )
+        res3 = client.query( 'select from V where @rid = #9:2' )
 
         self.assertEqual(
             res2[0].oRecordData['name'],

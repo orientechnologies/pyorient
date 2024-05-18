@@ -144,5 +144,6 @@
     <properties>
         <entry name="network.binary.allowNoToken" value="true"/>
         <entry name="security.createDefaultUsers" value="true"/>
+        <entry name="class.minimumClusters" value="1"/>
     </properties>
 </orient-server>

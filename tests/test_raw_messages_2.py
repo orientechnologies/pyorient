@@ -55,10 +55,10 @@ class RawMessages_2_TestCase(unittest.TestCase):
 
         req_msg = RecordLoadMessage( connection )
 
-        res = req_msg.prepare( [ "#11:0", "*:2", _test_callback ] ) \
+        res = req_msg.prepare( [ "#25:0", "*:2", _test_callback ] ) \
             .send().fetch_response()
 
-        assert res._rid == "#11:0"
+        assert res._rid == "#25:0"
         assert res._class == 'followed_by'
         assert res._in != 0
         assert res._out != 0

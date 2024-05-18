@@ -44,7 +44,7 @@ class CommandTestCase(unittest.TestCase):
         rec_position1 = self.client.record_create(class_id1, rec1)
         rec_position2 = self.client.record_create(class_id1, rec2)
 
-        sql_edge = "create edge from " + rec_position1._rid + " to " + \
+        sql_edge = "create edge e from " + rec_position1._rid + " to " + \
                    rec_position2._rid
         res = self.client.command(sql_edge)
 
@@ -65,12 +65,12 @@ class CommandTestCase(unittest.TestCase):
         # print ( "%r" % x.holiday )
         # print ( "%r" % x._version )
 
-        assert result[0].oRecordData['rid'].get() == '11:0'
+        assert result[0].oRecordData['rid'].get() == '12:0'
         assert result[0].rid.get_hash() == rec_position1._rid
         assert result[0].holiday == rec1['@my_v_class']['holiday']
         assert result[0].version != 0
 
-        assert result[1].rid.get() == '11:1'
+        assert result[1].rid.get() == '12:1'
         assert result[1].rid.get_hash() == rec_position2._rid
         assert result[1].rid.get_hash() == rec_position2._rid
         assert result[1].holiday == rec2['@my_v_class']['holiday']
@@ -99,12 +99,13 @@ class CommandTestCase(unittest.TestCase):
             assert True
 
         assert x[0].rid2.get_hash() == '#9:0', ("Failed to assert that "
-                                                "'#9:0' equals received "
+                                                "'#10:0' equals received "
                                                 "value: '%s'" % x[0]._rid2)
         assert x[0].model == '1123'
         assert x[0].ciao == 1234
 
     def test_new_projection(self):
+        self.client.command("create class Package")
         rec = {'@Package': {'name': 'foo', 'version': '1.0.0', 'rid': 'this_is_fake'}}
         x = self.client.record_create(9, rec)
         assert x._rid == '#9:0'
@@ -121,9 +122,9 @@ class CommandTestCase(unittest.TestCase):
 
     def test_sql_batch(self):
         cmd = "begin;" + \
-              "let a = create vertex set script = true;" + \
-              "let b = select from v limit 1;" + \
-              "let e = create edge from $a to $b;" + \
+              "let $a = create vertex v set script = true;" + \
+              "let $b = select from v limit 1;" + \
+              "let $e = create edge e from $a to $b;" + \
               "commit retry 100;"
 
         edge_result = self.client.batch(cmd)
@@ -132,7 +133,7 @@ class CommandTestCase(unittest.TestCase):
         # print (cluster_id[0]._in)
         assert isinstance(edge_result[0]._in,
                           pyorient.OrientRecordLink)
-        assert edge_result[0]._in.get_hash() == "#9:0", \
+        assert edge_result[0]._in.get_hash() == "#10:0", \
             "in is not equal to '#9:0': %r" % edge_result[0]._in.get_hash()
 
         # print (cluster_id[0]._out)
@@ -146,8 +147,8 @@ class CommandTestCase(unittest.TestCase):
 
         cluster_id = self.client.batch( (
             "begin;"
-            "let a = create vertex fb set name = 'd1';"
-            "let b = create vertex response set name = 'a1';"
+            "let $a = create vertex fb set name = 'd1';"
+            "let $b = create vertex response set name = 'a1';"
             "create edge followed_by from $a to $b;"
             "commit;"
         ) )
@@ -160,10 +161,10 @@ class CommandTestCase(unittest.TestCase):
 
         cmd = (
             "begin;"
-            "let a = create vertex fb set name = 'd1';"
-            "let c = select from fb limit 1;"
-            "let d = select from response limit 1;"
-            "let e = create edge from $c to $d;"
+            "let $a = create vertex fb set name = 'd1';"
+            "let $c = select from fb limit 1;"
+            "let $d = select from response limit 1;"
+            "let $e = create edge e from $c to $d;"
             "commit;"
         )
 
