@@ -121,34 +121,34 @@ class RawMessages_5_TestCase(unittest.TestCase):
         # ##################
 
         # execute real create
-        rec0 = { 'alloggio': 'baita', 'lavoro': 'no', 'vacanza': 'lago' }
+        rec0 = { '@v': { 'alloggio': 'baita', 'lavoro': 'no', 'vacanza': 'lago' } }
         real_record1 = ( RecordCreateMessage(connection) )\
-            .prepare( ( 3, rec0 ) )\
+            .prepare( ( -1, rec0 ) )\
             .send().fetch_response()
 
         #######################
         # prepare for an update
-        rec3 = { 'alloggio': 'ciao', 'lavoro': 'ciao2', 'vacanza': 'ciao3' }
+        rec3 = { '@v': { 'alloggio': 'ciao', 'lavoro': 'ciao2', 'vacanza': 'ciao3' } }
         temp_update_real_rec = ( RecordUpdateMessage(connection) )\
-            .prepare( ( 3, real_record1._rid, rec3, real_record1._version ) )
+            .prepare( ( -1, real_record1._rid, rec3, real_record1._version ) )
 
         # prepare transaction
-        rec1 = { 'alloggio': 'casa', 'lavoro': 'ufficio', 'vacanza': 'mare' }
+        rec1 = { '@v': { 'alloggio': 'casa', 'lavoro': 'ufficio', 'vacanza': 'mare' } }
         temp_record1 = ( RecordCreateMessage(connection) )\
             .prepare( ( -1, rec1 ) )
 
-        rec2 = { 'alloggio': 'baita', 'lavoro': 'no', 'vacanza': 'lago' }
+        rec2 = { '@v': { 'alloggio': 'baita', 'lavoro': 'no', 'vacanza': 'lago' } }
         temp_record2 = ( RecordCreateMessage(connection) )\
             .prepare( ( -1, rec2 ) )
 
         delete_real_rec = RecordDeleteMessage(connection)
-        delete_real_rec.prepare( ( 3, real_record1._rid ) )
+        delete_real_rec.prepare( real_record1._rid )
         #######################
 
         # create another real record
-        rec = { 'alloggio': 'bim', 'lavoro': 'bum', 'vacanza': 'bam' }
+        rec = { '@v': { 'alloggio': 'bim', 'lavoro': 'bum', 'vacanza': 'bam' } }
         real_record1 = ( RecordCreateMessage(connection) )\
-            .prepare( ( 3, rec ) )\
+            .prepare( ( -1, rec ) )\
             .send().fetch_response()
 
         tx = TxCommitMessage(connection)

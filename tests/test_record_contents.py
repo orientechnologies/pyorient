@@ -54,7 +54,7 @@ class CommandTestCase( unittest.TestCase ):
 
     def test_record_create_nonstrings( self ):
         # this should succeed with no exception
-        self.client.record_create (self.class_id1, {'@my_v_class': {'a': 1.5, 'b': 'foo'}} )
+        self.client.record_create (-1, {'@my_v_class': {'a': 1.5, 'b': 'foo'}} )
 
     def test_record_create_embedded_list( self ):
         # this should succeed with no exception

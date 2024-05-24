@@ -41,8 +41,8 @@ class CommandTestCase(unittest.TestCase):
                                 'holiday': 'sea'}}
         rec2 = {'@my_v_class': {'accommodation': 'house', 'work2': 'office',
                                 'holiday': 'sea3'}}
-        rec_position1 = self.client.record_create(class_id1, rec1)
-        rec_position2 = self.client.record_create(class_id1, rec2)
+        rec_position1 = self.client.record_create(-1, rec1)
+        rec_position2 = self.client.record_create(-1, rec2)
 
         sql_edge = "create edge e from " + rec_position1._rid + " to " + \
                    rec_position2._rid
@@ -107,8 +107,8 @@ class CommandTestCase(unittest.TestCase):
     def test_new_projection(self):
         self.client.command("create class Package")
         rec = {'@Package': {'name': 'foo', 'version': '1.0.0', 'rid': 'this_is_fake'}}
-        x = self.client.record_create(9, rec)
-        assert x._rid == '#9:0'
+        x = self.client.record_create(-1, rec)
+        assert x._rid == '#12:0'
         import re
         # this can differ from orientDB versions, so i use a regular expression
         assert re.match( '[0-1]', str( x._version ) )

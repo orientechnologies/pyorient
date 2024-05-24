@@ -128,34 +128,34 @@ class CommandTestCase(unittest.TestCase):
             #######################################
 
         # execute real create
-        rec = { 'alloggio': 'baita', 'lavoro': 'no', 'vacanza': 'lago' }
+        rec = { '@v': { 'alloggio': 'baita', 'lavoro': 'no', 'vacanza': 'lago' }}
         rec_position = ( factory.get_message(pyorient.RECORD_CREATE) )\
-            .prepare( ( 3, rec ) )\
+            .prepare( ( -1, rec ) )\
             .send().fetch_response()
 
         # prepare for an update
-        rec3 = { 'alloggio': 'albergo', 'lavoro': 'ufficio', 'vacanza': 'montagna' }
+        rec3 = { '@v':{ 'alloggio': 'albergo', 'lavoro': 'ufficio', 'vacanza': 'montagna' }}
         update_success = ( factory.get_message(pyorient.RECORD_UPDATE) )\
-            .prepare( ( 3, rec_position._rid, rec3, rec_position._version ) )
+            .prepare( ( rec_position._rid, rec3, rec_position._version ) )
 
         # prepare transaction
-        rec1 = { 'alloggio': 'casa', 'lavoro': 'ufficio', 'vacanza': 'mare' }
+        rec1 = { '@v':{ 'alloggio': 'casa', 'lavoro': 'ufficio', 'vacanza': 'mare' }}
         rec_position1 = ( factory.get_message(pyorient.RECORD_CREATE) )\
             .prepare( ( -1, rec1 ) )
 
-        rec2 = { 'alloggio': 'baita', 'lavoro': 'no', 'vacanza': 'lago' }
+        rec2 = { '@v':{ 'alloggio': 'baita', 'lavoro': 'no', 'vacanza': 'lago' }}
         rec_position2 = ( factory.get_message(pyorient.RECORD_CREATE) )\
             .prepare( ( -1, rec2 ) )
 
 
         # create another real record
-        rec = { 'alloggio': 'baita', 'lavoro': 'no', 'vacanza': 'lago' }
+        rec = { '@v':{ 'alloggio': 'baita', 'lavoro': 'no', 'vacanza': 'lago' }}
         rec_position = ( factory.get_message(pyorient.RECORD_CREATE) )\
-            .prepare( ( 3, rec ) )\
+            .prepare( ( -1, rec ) )\
             .send().fetch_response()
 
         delete_msg = ( factory.get_message(pyorient.RECORD_DELETE) )
-        delete_msg.prepare( ( 3, rec_position._rid ) )
+        delete_msg.prepare( ( 9, rec_position._rid ) )
 
 
         tx = ( factory.get_message(pyorient.TX_COMMIT) )
@@ -248,7 +248,7 @@ class CommandTestCase(unittest.TestCase):
         assert res[0]._version == upd_res[0]._version
 
         assert len(res) == 4
-        # assert res[0]._rid == '#11:0'
+        assert res[0]._rid == '#12:0'
         assert res[0].Band == 'Metallica'
         assert res[0].Song == 'One'
 
@@ -266,7 +266,7 @@ class CommandTestCase(unittest.TestCase):
         # classes are allowed in record create/update/load
         rec = { '@c_test': { 'alloggio': 'casa', 'lavoro': 'ufficio', 'vacanza': 'mare' } }
         rec_position = ( factory.get_message(pyorient.RECORD_CREATE) )\
-            .prepare( ( cluster[0], rec ) )\
+            .prepare( ( -1 , rec ) )\
             .send().fetch_response()
 
         print("New Rec Position: %s" % rec_position._rid)
@@ -290,8 +290,8 @@ class CommandTestCase(unittest.TestCase):
         # print(res.lavoro)
         # print(res.vacanza)
 
-        # assert res._rid == "#11:4"
-        # assert res._class == "c_test"
+        assert res._rid == "#12:4"
+        assert res._class == "c_test"
         assert res.alloggio == 'albergo'
         assert not hasattr( res, 'Band')
         assert not hasattr( res, 'Song')

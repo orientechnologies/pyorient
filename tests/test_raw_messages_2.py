@@ -162,7 +162,7 @@ class RawMessages_2_TestCase(unittest.TestCase):
         # classes are not allowed in record create/update/load
         rec = { '@my_class': { 'alloggio': 'casa', 'lavoro': 'ufficio', 'vacanza': 'mare' } }
         rec_position = ( RecordCreateMessage(connection) )\
-            .prepare( ( cluster, rec ) )\
+            .prepare( ( -1 , rec ) )\
             .send().fetch_response()
 
         print("New Rec Position: %s" % rec_position._rid)
@@ -247,7 +247,7 @@ class RawMessages_2_TestCase(unittest.TestCase):
 
         assert len(cluster_info) != 0
 
-        rec = { 'alloggio': 'casa', 'lavoro': 'ufficio', 'vacanza': 'mare' }
+        rec = { "@v":{ 'alloggio': 'casa', 'lavoro': 'ufficio', 'vacanza': 'mare' }}
         rec_position = ( RecordCreateMessage(connection) )\
             .prepare( ( 1, rec ) )\
             .send().fetch_response()

@@ -69,22 +69,22 @@ class SerializationTestCase(unittest.TestCase):
         cluster_id = DB.command( "CREATE CLASS MyModel EXTENDS V" )[0]
 
         data0 = {'key': '"""'}
-        DB.record_create( cluster_id, {'@MyModel': data0} )
+        DB.record_create( -1, {'@MyModel': data0} )
 
         data1 = {'key': "'''"}
-        DB.record_create( cluster_id, {'@MyModel': data1} )
+        DB.record_create( -1, {'@MyModel': data1} )
 
         data2 = {'key': '\\'}
-        DB.record_create( cluster_id, {'@MyModel': data2} )
+        DB.record_create( -1, {'@MyModel': data2} )
 
         data3 = {'key': '\0'}
-        DB.record_create( cluster_id, {'@MyModel': data3} )
+        DB.record_create( -1, {'@MyModel': data3} )
 
         data4 = {'key': '""'}
-        DB.record_create( cluster_id, {'@MyModel': data4} )
+        DB.record_create( -1, {'@MyModel': data4} )
 
         data5 = {'key': '\'\'""\0 \\ execution'}
-        DB.record_create( cluster_id, {'@MyModel': data5} )
+        DB.record_create( -1, {'@MyModel': data5} )
 
         import sys
         if sys.version_info[0] >= 3 and isinstance( cluster_id, bytes ):
