@@ -443,9 +443,6 @@ class Query(object):
             if prop_names is not None:
                 prop_names.extend(props)
 
-        if props and for_iterator:
-            props[0:0] = ['@rid']
-
         return props
 
     def build_wheres(self, params):
