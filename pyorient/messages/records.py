@@ -4,7 +4,7 @@ __author__ = 'Ostico <ostico@gmail.com>'
 from .base import BaseMessage
 from ..exceptions import PyOrientBadMethodCallException, \
     PyOrientConnectionException
-from ..otypes import OrientRecord
+from ..otypes import OrientRecord, OrientRecordLink
 from ..constants import FIELD_BOOLEAN, FIELD_BYTE, FIELD_BYTES, \
     FIELD_INT, FIELD_LONG, FIELD_SHORT, FIELD_STRING, RECORD_CREATE_OP, \
     RECORD_DELETE_OP, RECORD_LOAD_OP, RECORD_TYPE_DOCUMENT, RECORD_UPDATE_OP, \
@@ -209,14 +209,34 @@ class RecordDeleteMessage(BaseMessage):
     def prepare(self, params=None):
 
         try:
-            # mandatory if not passed by method
-            self.set_cluster_id( params[0] )
+            if type(params) is str :
+                # mandatory if not passed by method
+                rid = OrientRecordLink(params)
 
-            # mandatory if not passed by method
-            self.set_cluster_position( params[1] )
+                self.set_cluster_id( rid.clusterID )
 
-            self._record_version = params[2]   # optional
-            self._mode_async = params[3]  # optional
+                # mandatory if not passed by method
+                self.set_cluster_position( rid.recordPosition )
+            elif type(params[0]) is str :
+                # mandatory if not passed by method
+                rid = OrientRecordLink(params[0])
+
+                self.set_cluster_id( rid.clusterID )
+
+                # mandatory if not passed by method
+                self.set_cluster_position( rid.recordPosition )
+
+                self._record_version = params[1]   # optional
+                self._mode_async = params[2]  # optional
+            else :
+                # mandatory if not passed by method
+                self.set_cluster_id( params[0] )
+
+                # mandatory if not passed by method
+                self.set_cluster_position( params[1] )
+
+                self._record_version = params[2]   # optional
+                self._mode_async = params[3]  # optional
         except IndexError:
             # Use default for non existent indexes
             pass
@@ -452,23 +472,43 @@ class RecordUpdateMessage(BaseMessage):
     def prepare(self, params=None):
 
         try:
-            # mandatory if not passed by method
-            self.set_cluster_id( params[0] )
+            if type(params[0]) is str  :
+                # mandatory if not passed by method
+                rid = OrientRecordLink(params[0])
+                self.set_cluster_id( rid.clusterID )
 
-            # mandatory if not passed by method
-            self.set_cluster_position( params[1] )
+                # mandatory if not passed by method
+                self.set_cluster_position( rid.recordPosition )
 
-            # mandatory if not passed by method
-            self._record_content = params[2]
+                # mandatory if not passed by method
+                self._record_content = params[1]
 
-            self._record_version = params[3]  # Optional|Needed for transaction
+                self._record_version = params[2]  # Optional|Needed for transaction
 
-            self.set_record_type( params[4] )  # optional
+                self.set_record_type( params[3] )  # optional
 
-            self._record_version_policy = params[5]  # optional
-            self._mode_async = params[6]  # optional
+                self._record_version_policy = params[4]  # optional
+                self._mode_async = params[5]  # optional
 
-            self._update_content = params[7]  # optional
+                self._update_content = params[6]  # optional
+            else :
+                # mandatory if not passed by method
+                self.set_cluster_id( params[0] )
+
+                # mandatory if not passed by method
+                self.set_cluster_position( params[1] )
+
+                # mandatory if not passed by method
+                self._record_content = params[2]
+
+                self._record_version = params[3]  # Optional|Needed for transaction
+
+                self.set_record_type( params[4] )  # optional
+
+                self._record_version_policy = params[5]  # optional
+                self._mode_async = params[6]  # optional
+
+                self._update_content = params[7]  # optional
 
         except IndexError:
             # Use default for non existent indexes
