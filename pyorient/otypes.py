@@ -121,7 +121,10 @@ class OrientRecordLink(object):
     def __init__(self, recordlink):
         cid, rpos = recordlink.split(":")
         self.__link = recordlink
-        self.clusterID = cid
+        if cid.startswith("#") : 
+            self.clusterID = cid[1:]
+        else :
+            self.clusterID = cid
         self.recordPosition = rpos
 
     def __str__(self):
