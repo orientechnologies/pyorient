@@ -143,11 +143,13 @@ class DbOpenMessage(BaseMessage):
         nodes = []
 
         # parsing Node List TODO: this must be put in serialization interface
-        if len(nodes_config) > 0:
-            _, decoded = self.get_serializer().decode(nodes_config)
-            self._node_list = []
-            for node_dict in decoded['members']:
-                self._node_list.append(OrientNode(node_dict))
+        # this file to parse right now, just ignoring it
+        #if len(nodes_config) >0:
+        #    _, decoded = self.get_serializer().decode(nodes_config)
+        #
+        #    self._node_list = []
+        #    for node_dict in decoded['members']:
+        #        nodes.append(OrientNode(node_dict))
 
         # set database opened
         self._orientSocket.db_opened = self._db_name
