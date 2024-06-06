@@ -186,9 +186,9 @@ class BaseMessage(object):
             # 80: \x50 Request Push 1 byte: Push command id
             push_command_id = self._decode_field(FIELD_BYTE)
             push_message = self._decode_field( FIELD_STRING )
-            _, payload = self.get_serializer().decode(push_message)
-            if self._push_callback:
-                self._push_callback(push_command_id, payload)
+            # _, payload = self.get_serializer().decode(push_message)
+            # if self._push_callback:
+            #    self._push_callback(push_command_id, payload)
 
             end_flag = self._decode_field( FIELD_BYTE )
 
