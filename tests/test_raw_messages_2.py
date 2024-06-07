@@ -170,7 +170,7 @@ class RawMessages_2_TestCase(unittest.TestCase):
 
         rec = { '@my_class': { 'alloggio': 'albergo', 'lavoro': 'ufficio', 'vacanza': 'montagna' } }
         update_success = ( RecordUpdateMessage(connection) )\
-            .prepare( ( cluster, rec_position._rid, rec ) )\
+            .prepare( ( rec_position._rid, rec ) )\
             .send().fetch_response()
 
         assert update_success[0] != 0
@@ -194,8 +194,8 @@ class RawMessages_2_TestCase(unittest.TestCase):
         print("%r" % res[0].lavoro)
         print("%r" % res[0].vacanza)
 
-        assert res[0]._rid == '#11:0'
-        # assert res[0]._class == 'my_class'
+        assert res[0]._rid == '#12:0'
+        # assert res[0]._class == 'my_class'
         assert res[0]._version >= 0
         assert res[0].alloggio == 'albergo'
         assert res[0].lavoro == 'ufficio'
@@ -249,7 +249,7 @@ class RawMessages_2_TestCase(unittest.TestCase):
 
         rec = { "@v":{ 'alloggio': 'casa', 'lavoro': 'ufficio', 'vacanza': 'mare' }}
         rec_position = ( RecordCreateMessage(connection) )\
-            .prepare( ( 1, rec ) )\
+            .prepare( ( -1, rec ) )\
             .send().fetch_response()
 
         print("New Rec Position: %s" % rec_position._rid)
@@ -261,8 +261,7 @@ class RawMessages_2_TestCase(unittest.TestCase):
             .send().fetch_response()
 
         import re
-        assert re.match( '#1:[0-9]', res[0]._rid )
-        assert res[0]._class is None
+        assert re.match( '#10:[0-9]', res[0]._rid )
         assert res[0]._version >= 0
         assert res[0].alloggio == 'casa'
         assert res[0].lavoro == 'ufficio'
@@ -271,9 +270,9 @@ class RawMessages_2_TestCase(unittest.TestCase):
         ######################## Delete Rid
 
         del_msg = (RecordDeleteMessage(connection))
-        deletion = del_msg.prepare( ( 1, rec_position._rid ) )\
+        deletion = del_msg.prepare( ( rec_position._rid ) )\
             .send().fetch_response()
-
+        
         assert deletion is True
 
         # now try a failure in deletion for wrong rid

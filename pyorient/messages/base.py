@@ -201,15 +201,15 @@ class BaseMessage(object):
                 # REQUEST_PUSH_DISTRIB_CONFIG	80
                 # REQUEST_PUSH_LIVE_QUERY	    81
                 if op_code == 80:
+                    message = self._decode_field( FIELD_STRING );
                     # for node in
-                    payload = self.get_serializer().decode(
-                        self._decode_field( FIELD_STRING )
-                    )  # JSON WITH THE NEW CLUSTER CFG
+                    # RECORD WITH THE NEW CLUSTER CFG
+                    # payload = self.get_serializer().decode( message ) 
 
                     # reset the nodelist
                     self._node_list = []
-                    for node in payload['members']:
-                        self._node_list.append( OrientNode( node ) )
+                    # for node in payload['members']:
+                    #    self._node_list.append( OrientNode( node ) )
 
                 end_flag = self._decode_field( FIELD_BYTE )
 

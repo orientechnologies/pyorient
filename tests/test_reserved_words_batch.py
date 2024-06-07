@@ -59,11 +59,6 @@ class CommandTestCase(unittest.TestCase):
 
         result = self.client.query(
             "select @rid, @version, holiday from V")
-        # for x in result:
-        # print ( "%r" % x._rid.get() )
-        # print ( "%r" % x._rid.get_hash() )
-        # print ( "%r" % x.holiday )
-        # print ( "%r" % x._version )
 
         assert result[0].oRecordData['rid'].get() == '12:0'
         assert result[0].rid.get_hash() == rec_position1._rid
@@ -98,9 +93,9 @@ class CommandTestCase(unittest.TestCase):
         except AttributeError:
             assert True
 
-        assert x[0].rid2.get_hash() == '#9:0', ("Failed to assert that "
+        assert x[0].rid2.get_hash() == '#10:0', ("Failed to assert that "
                                                 "'#10:0' equals received "
-                                                "value: '%s'" % x[0]._rid2)
+                                                "value: '%s'" % x[0].rid2)
         assert x[0].model == '1123'
         assert x[0].ciao == 1234
 

@@ -69,50 +69,44 @@ class SerializationTestCase(unittest.TestCase):
         cluster_id = DB.command( "CREATE CLASS MyModel EXTENDS V" )[0]
 
         data0 = {'key': '"""'}
-        DB.record_create( -1, {'@MyModel': data0} )
+        rid0 = DB.record_create( -1, {'@MyModel': data0} )._rid
 
         data1 = {'key': "'''"}
-        DB.record_create( -1, {'@MyModel': data1} )
+        rid1 = DB.record_create( -1, {'@MyModel': data1} )._rid
 
         data2 = {'key': '\\'}
-        DB.record_create( -1, {'@MyModel': data2} )
+        rid2 = DB.record_create( -1, {'@MyModel': data2} )._rid
 
         data3 = {'key': '\0'}
-        DB.record_create( -1, {'@MyModel': data3} )
+        rid3 = DB.record_create( -1, {'@MyModel': data3} )._rid
 
         data4 = {'key': '""'}
-        DB.record_create( -1, {'@MyModel': data4} )
+        rid4 = DB.record_create( -1, {'@MyModel': data4} )._rid
 
         data5 = {'key': '\'\'""\0 \\ execution'}
-        DB.record_create( -1, {'@MyModel': data5} )
+        rid5 = DB.record_create( -1, {'@MyModel': data5} )._rid
 
-        import sys
-        if sys.version_info[0] >= 3 and isinstance( cluster_id, bytes ):
-            _n_rid = cluster_id.decode()
-        else:
-            _n_rid = str(cluster_id)
-
-        rec0 = DB.record_load( "#" + _n_rid + ":0" )
+        rec0 = DB.record_load( rid0 )
         # assert rec0._class == "MyModel"
         assert rec0.oRecordData == data0
 
-        rec1 = DB.record_load( "#" + _n_rid + ":1" )
+        rec1 = DB.record_load( rid1)
         # assert rec1._class == "MyModel"
         assert rec1.oRecordData == data1
 
-        rec2 = DB.record_load( "#" + _n_rid + ":2")
+        rec2 = DB.record_load( rid2)
         # assert rec2._class == "MyModel"
         assert rec2.oRecordData == data2
 
-        rec3 = DB.record_load( "#" + _n_rid + ":3" )
+        rec3 = DB.record_load( rid3)
         # assert rec3._class == "MyModel"
         assert rec3.oRecordData == data3
 
-        rec4 = DB.record_load( "#" + _n_rid + ":4" )
+        rec4 = DB.record_load( rid4)
         # assert rec4._class == "MyModel"
         assert rec4.oRecordData == data4
 
-        rec5 = DB.record_load( "#" + _n_rid + ":5" )
+        rec5 = DB.record_load(rid5)
         # assert rec5._class == "MyModel"
         assert rec5.oRecordData == data5
 

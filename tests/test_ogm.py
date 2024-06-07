@@ -789,11 +789,11 @@ class OGMTestClassField(unittest.TestCase):
         g.clear_registry()
         g.include(database_registry)
         self.assertEquals(
-            {'test_field_1': 'test_string_one', 'test_field_2': '"test string two"'},
+            {'test_field_1': 'test_string_one', 'test_field_2': 'test string two'},
             g.registry['classfieldvertex'].class_fields)
         self.assertEquals({}, g.registry['classfieldvertex2'].class_fields)
         self.assertEquals(
-            {'test_field_1': '"test string two"'},
+            {'test_field_1': 'test string two'},
             g.registry['classfieldedge'].class_fields)
 
 

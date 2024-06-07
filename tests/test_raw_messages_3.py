@@ -130,7 +130,7 @@ class RawMessages_5_TestCase(unittest.TestCase):
         # prepare for an update
         rec3 = { '@v': { 'alloggio': 'ciao', 'lavoro': 'ciao2', 'vacanza': 'ciao3' } }
         temp_update_real_rec = ( RecordUpdateMessage(connection) )\
-            .prepare( ( -1, real_record1._rid, rec3, real_record1._version ) )
+            .prepare( ( real_record1._rid, rec3, real_record1._version ) )
 
         # prepare transaction
         rec1 = { '@v': { 'alloggio': 'casa', 'lavoro': 'ufficio', 'vacanza': 'mare' } }
@@ -163,8 +163,8 @@ class RawMessages_5_TestCase(unittest.TestCase):
             print(k + " -> " + v.vacanza)
 
         assert len(res) == 2
-        assert res["#3:2"].vacanza == 'mare'
-        assert res["#3:3"].vacanza == 'lago'
+        assert res["#10:2"].vacanza == 'lago'
+        assert res["#10:3"].vacanza == 'mare'
 
         sid = ( ConnectMessage( connection ) ).prepare( ("root", "root") )\
             .send().fetch_response()

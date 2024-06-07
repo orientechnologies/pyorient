@@ -58,11 +58,11 @@ class CommandTestCase( unittest.TestCase ):
 
     def test_record_create_embedded_list( self ):
         # this should succeed with no exception
-        self.client.record_create(self.class_id1, {'@my_v_class': {'a': ['bar', 'bar']}} )
+        self.client.record_create(-1, {'@my_v_class': {'a': ['bar', 'bar']}} )
 
     def test_record_create_embedded_dictionary( self ):
         # this should succeed with no exception
-        self.client.record_create(self.class_id1, {'@my_v_class': {'a': [{'bar': 'bar'}]}} )
+        self.client.record_create(-1, {'@my_v_class': {'a': [{'bar': 'bar'}]}} )
 
     def test_new_orient_dict( self ):
         import re

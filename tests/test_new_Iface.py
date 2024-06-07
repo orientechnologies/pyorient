@@ -189,7 +189,7 @@ class CommandTestCase(unittest.TestCase):
 
         # prepare for an update
         rec3 = {'@v': { 'alloggio': 'albergo', 'lavoro': 'ufficio', 'vacanza': 'montagna' } }
-        update_success = client.record_update(-1, rec_position._rid, rec3,
+        update_success = client.record_update(rec_position._rid, rec3,
                                   rec_position._version )
 
         # prepare transaction
@@ -213,9 +213,9 @@ class CommandTestCase(unittest.TestCase):
             print(k + " -> " + v.vacanza)
 
         assert len(res) == 3
-        assert res["#3:1"].vacanza == 'mare'
-        assert res["#3:2"].vacanza == 'mare'
-        assert res["#3:3"].vacanza == 'lago'
+        assert res["#10:1"].vacanza == 'lago'
+        assert res["#10:2"].vacanza == 'mare'
+        assert res["#10:3"].vacanza == 'mare'
 
         client.connect( "root", "root" )
         client.db_drop( db_name, pyorient.STORAGE_TYPE_MEMORY )

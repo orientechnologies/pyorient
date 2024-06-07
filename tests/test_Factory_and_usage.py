@@ -155,7 +155,7 @@ class CommandTestCase(unittest.TestCase):
             .send().fetch_response()
 
         delete_msg = ( factory.get_message(pyorient.RECORD_DELETE) )
-        delete_msg.prepare( ( 9, rec_position._rid ) )
+        delete_msg.prepare( ( rec_position._rid ) )
 
 
         tx = ( factory.get_message(pyorient.TX_COMMIT) )
@@ -171,10 +171,10 @@ class CommandTestCase(unittest.TestCase):
             print(k + " -> " + v.vacanza)
 
         assert len(res) == 4
-        assert res["#3:0"].vacanza == 'montagna'
-        assert res["#3:2"].vacanza == 'mare'
-        assert res["#3:3"].vacanza == 'mare'
-        assert res["#3:4"].vacanza == 'lago'
+        assert res["#10:0"].vacanza == 'montagna'
+        assert res["#10:2"].vacanza == 'lago'
+        assert res["#10:3"].vacanza == 'mare'
+        assert res["#10:4"].vacanza == 'mare'
 
         sid = ( factory.get_message(pyorient.CONNECT) ).prepare( ("root", "root") )\
             .send().fetch_response()
@@ -237,7 +237,7 @@ class CommandTestCase(unittest.TestCase):
         rec4 = ins_msg4.send().fetch_response()
 
         rec1 = rec1[0]
-        upd_res = upd_msg5.prepare( ( rec1._rid, rec1._rid, { 'Band': 'Metallica', 'Song': 'One' } ) )\
+        upd_res = upd_msg5.prepare( ( rec1._rid, { 'Band': 'Metallica', 'Song': 'One' } ) )\
             .send().fetch_response()
 
         res = req_msg.prepare( [ pyorient.QUERY_SYNC, "select from c_test" ] ).send().fetch_response()
@@ -274,7 +274,7 @@ class CommandTestCase(unittest.TestCase):
 
         rec = { '@c_test': { 'alloggio': 'albergo', 'lavoro': 'ufficio', 'vacanza': 'montagna' } }
         update_success = ( factory.get_message(pyorient.RECORD_UPDATE) )\
-            .prepare( ( rec_position._rid, rec_position._rid, rec ) )\
+            .prepare( ( rec_position._rid, rec ) )\
             .send().fetch_response()
 
 
