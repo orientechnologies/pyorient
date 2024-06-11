@@ -59,7 +59,7 @@
                 class="com.orientechnologies.orient.server.handler.OServerSideScriptInterpreter">
             <parameters>
                 <parameter name="enabled" value="true"/>
-                <parameter name="allowedLanguages" value="SQL"/>
+                <parameter name="allowedLanguages" value="SQL, groovy"/>
                 <!--  Comma separated packages  allowed in JS scripts eg. java.math.*, java.util.ArrayList -->
                 <parameter name="allowedPackages" value=""/>
             </parameters>
