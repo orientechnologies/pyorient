@@ -190,9 +190,9 @@ build_via_wget () {
     fi
 
 	if [[ ${ODB_VERSION} == *-SNAPSHOT* ]]; then
-		ODB_URL="https://oss.sonatype.org/service/local/artifact/maven/content?r=snapshots&g=com.orientechnologies&a=orientdb-community&v=${ODB_VERSION}&e=tar.gz"
+		ODB_URL="https://oss.sonatype.org/service/local/artifact/maven/content?r=snapshots&g=com.orientechnologies&a=orientdb-tp3&v=${ODB_VERSION}&e=tar.gz"
 	else
-		ODB_URL="https://oss.sonatype.org/service/local/artifact/maven/content?r=releases&g=com.orientechnologies&a=orientdb-community&v=${ODB_VERSION}&e=tar.gz"
+		ODB_URL="https://oss.sonatype.org/service/local/artifact/maven/content?r=releases&g=com.orientechnologies&a=orientdb-tp3&v=${ODB_VERSION}&e=tar.gz"
 	fi;
 
 	wget -c ${ODB_URL} -O ${OUTPUT_DIR}/${ODB_COMPRESSED}
